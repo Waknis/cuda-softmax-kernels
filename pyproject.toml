@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuda-softmax-kernels"
+version = "0.1.0"
+description = "Hand-written CUDA online softmax kernels with Triton baselines and GPU benchmark tooling"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "numpy>=1.26",
+  "pytest>=7.4",
+]
+triton = [
+  "triton>=3.0; platform_system == 'Linux'",
+]
+
+[tool.setuptools.packages.find]
+include = ["benchmarks*", "kernels*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["."]

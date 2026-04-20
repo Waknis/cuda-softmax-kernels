@@ -2,9 +2,6 @@
 
 Traced run: `python -m benchmarks.softmax_gpu_bench --shapes 4096x4096 --iters 50`
 
-This trace covers the non-MLIR baseline softmax kernels. The current MLIR
-pipeline does not emit these kernels yet.
-
 Raw report: [`softmax_sweep_nsys.nsys-rep`](softmax_sweep_nsys.nsys-rep)
 (open in Nsight Systems UI for the full timeline view; regenerate the
 `.sqlite` companion for scripted queries with
@@ -36,7 +33,7 @@ also ~375 us, consistent).
 ## How to reproduce
 
 ```bash
-MLC_SOFTMAX_KERNELS_LIB=kernels/libmlc_softmax_kernels.so \
+SOFTMAX_KERNELS_LIB=build/lib/libsoftmax_kernels.so \
   nsys profile --trace=cuda --stats=true --force-overwrite true \
       --output docs/profiling/softmax_sweep_nsys \
       python -m benchmarks.softmax_gpu_bench --shapes 4096x4096 --iters 50

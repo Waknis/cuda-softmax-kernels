@@ -5,10 +5,6 @@ Hardware: NVIDIA GeForce RTX 5060 Ti (SM 12.0, GDDR7)
 Tool: `ncu 2026.1.1.0`, sections `SpeedOfLight`, `MemoryWorkloadAnalysis`,
 `LaunchStats`, `Occupancy`, `WarpStateStats`.
 
-This profile is for the hand CUDA / Triton baseline lane, not for an
-MLIR-emitted kernel. It is kept as performance evidence for future MLIR
-softmax work.
-
 Raw report: [`softmax_online_f32_4k.ncu-rep`](softmax_online_f32_4k.ncu-rep)
 
 ## Speed of Light
@@ -72,9 +68,10 @@ of peak DRAM bandwidth, confirming that on this shape:
 
 ```bash
 python -m pip install -e ".[dev,triton]"
-cmake --build build --target mlc_softmax_kernels
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target softmax_kernels
 
-MLC_SOFTMAX_KERNELS_LIB=kernels/libmlc_softmax_kernels.so \
+SOFTMAX_KERNELS_LIB=build/lib/libsoftmax_kernels.so \
   ncu --launch-skip 3 --launch-count 1 \
       --section SpeedOfLight \
       --section MemoryWorkloadAnalysis \

@@ -281,27 +281,27 @@ struct OnlineF16Launcher {
 
 }  // namespace
 
-extern "C" int mlc_softmax_online_f32(const float* d_input, float* d_output,
-                                      int64_t rows, int64_t cols,
-                                      void* cuda_stream) {
+extern "C" int softmax_online_f32(const float* d_input, float* d_output,
+                                  int64_t rows, int64_t cols,
+                                  void* cuda_stream) {
   if (rows <= 0 || cols <= 0) return 0;
   OnlineF32Launcher l{d_input, d_output, rows, cols,
                        static_cast<cudaStream_t>(cuda_stream)};
   return dispatchBlockSize(cols, l);
 }
 
-extern "C" int mlc_softmax_naive_f32(const float* d_input, float* d_output,
-                                     int64_t rows, int64_t cols,
-                                     void* cuda_stream) {
+extern "C" int softmax_naive_f32(const float* d_input, float* d_output,
+                                 int64_t rows, int64_t cols,
+                                 void* cuda_stream) {
   if (rows <= 0 || cols <= 0) return 0;
   NaiveF32Launcher l{d_input, d_output, rows, cols,
                       static_cast<cudaStream_t>(cuda_stream)};
   return dispatchBlockSize(cols, l);
 }
 
-extern "C" int mlc_softmax_online_f16(const void* d_input, void* d_output,
-                                      int64_t rows, int64_t cols,
-                                      void* cuda_stream) {
+extern "C" int softmax_online_f16(const void* d_input, void* d_output,
+                                  int64_t rows, int64_t cols,
+                                  void* cuda_stream) {
   if (rows <= 0 || cols <= 0) return 0;
   OnlineF16Launcher l{static_cast<const __half*>(d_input),
                        static_cast<__half*>(d_output),
@@ -310,6 +310,6 @@ extern "C" int mlc_softmax_online_f16(const void* d_input, void* d_output,
   return dispatchBlockSize(cols, l);
 }
 
-extern "C" const char* mlc_softmax_online_last_error(int code) {
+extern "C" const char* softmax_last_error(int code) {
   return cudaGetErrorString(static_cast<cudaError_t>(code));
 }
